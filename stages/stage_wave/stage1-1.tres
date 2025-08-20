@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="WaveEvents" load_steps=8 format=3 uid="uid://du776kpo5wt2u"]
+
+[ext_resource type="Script" uid="uid://xqx6kpn05uf5" path="res://scripts/wave_event.gd" id="1_2yxg7"]
+[ext_resource type="Script" uid="uid://7641fegv3u43" path="res://scripts/wave_events.gd" id="2_ww2d7"]
+
+[sub_resource type="Resource" id="Resource_bnnd5"]
+script = ExtResource("1_2yxg7")
+time_sec = 5.0
+event_type = "spawn"
+parameters = {
+"count": 3,
+"enemy_type": "Icemob"
+}
+
+[sub_resource type="Resource" id="Resource_7g4m4"]
+script = ExtResource("1_2yxg7")
+time_sec = 15.0
+event_type = "spawn"
+parameters = {
+"count": 10,
+"enemy_type": "Icemob"
+}
+
+[sub_resource type="Resource" id="Resource_inc5i"]
+script = ExtResource("1_2yxg7")
+time_sec = 25.0
+event_type = "spawn"
+parameters = {
+"count": 10,
+"enemy_type": "Icemob"
+}
+
+[sub_resource type="Resource" id="Resource_6ngek"]
+script = ExtResource("1_2yxg7")
+time_sec = 35.0
+event_type = "spawn"
+parameters = {
+"count": 15,
+"enemy_type": "Icemob"
+}
+
+[sub_resource type="Resource" id="Resource_1t8yo"]
+script = ExtResource("1_2yxg7")
+time_sec = 50.0
+event_type = "spawn"
+parameters = {
+"count": 15,
+"enemy_type": "Icemob"
+}
+
+[resource]
+script = ExtResource("2_ww2d7")
+events = Array[ExtResource("1_2yxg7")]([SubResource("Resource_bnnd5"), SubResource("Resource_7g4m4"), SubResource("Resource_inc5i"), SubResource("Resource_6ngek"), SubResource("Resource_1t8yo")])

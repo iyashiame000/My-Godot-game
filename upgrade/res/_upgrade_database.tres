@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeDatabase" load_steps=8 format=3 uid="uid://xmlfbhc5b30p"]
+
+[ext_resource type="Script" uid="uid://ch7r08fk7fopi" path="res://upgrade/_upgrade_option.gd" id="1_upma0"]
+[ext_resource type="Resource" uid="uid://d10laqqr408gs" path="res://upgrade/res/max_hp_1.tres" id="2_buws0"]
+[ext_resource type="Script" uid="uid://bkwe3xtric7tf" path="res://upgrade/_upgrade_database.gd" id="2_d2wcy"]
+[ext_resource type="Resource" uid="uid://ck5ukwwe2oiaq" path="res://upgrade/res/max_hp_2.tres" id="3_lgdmm"]
+[ext_resource type="Resource" uid="uid://do8v1yo2hi23n" path="res://upgrade/res/shot_count_1.tres" id="4_teks7"]
+[ext_resource type="Resource" uid="uid://d1yk4r18uvtq2" path="res://upgrade/res/shot_count_ratio_1.tres" id="5_boq2d"]
+[ext_resource type="Resource" uid="uid://c8hgge2lkwhej" path="res://upgrade/res/speed.tres" id="6_64cum"]
+
+[resource]
+script = ExtResource("2_d2wcy")
+options = Array[ExtResource("1_upma0")]([ExtResource("2_buws0"), ExtResource("3_lgdmm"), ExtResource("4_teks7"), ExtResource("5_boq2d"), ExtResource("6_64cum")])
+metadata/_custom_type_script = "uid://bkwe3xtric7tf"

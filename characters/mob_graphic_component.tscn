@@ -1,0 +1,78 @@
+[gd_scene load_steps=10 format=3 uid="uid://byrim0mr04th5"]
+
+[ext_resource type="Shader" uid="uid://d0h2i3nj8l5fk" path="res://characters/mob_graphic_component.gdshader" id="1_geu46"]
+[ext_resource type="Texture2D" uid="uid://crdrtnjl83jq4" path="res://asset/slime__000.png" id="2_ro6fd"]
+[ext_resource type="Texture2D" uid="uid://uns4iyueihdn" path="res://asset/slime__001.png" id="3_16mhl"]
+[ext_resource type="Script" uid="uid://bv5skxadja41" path="res://characters/Mob_graphic_Component.gd" id="4_3ksou"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8sxad"]
+resource_local_to_scene = true
+shader = ExtResource("1_geu46")
+shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
+shader_parameter/hit_flash_on = false
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rhjwd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ro6fd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_16mhl")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_8sxad"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mob_graphic_Component:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_pxrs8"]
+resource_name = "hit"
+length = 0.05
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mob_graphic_Component:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i5ewc"]
+_data = {
+&"RESET": SubResource("Animation_8sxad"),
+&"hit": SubResource("Animation_pxrs8")
+}
+
+[node name="Mob_graphic_Component" type="AnimatedSprite2D"]
+material = SubResource("ShaderMaterial_8sxad")
+sprite_frames = SubResource("SpriteFrames_rhjwd")
+animation = &"walk"
+speed_scale = 0.3
+script = ExtResource("4_3ksou")
+
+[node name="Hitflash" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_i5ewc")
+}

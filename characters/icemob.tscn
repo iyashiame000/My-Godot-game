@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3 uid="uid://blikeb7o7hf7"]
+
+[ext_resource type="Shader" uid="uid://d0h2i3nj8l5fk" path="res://characters/mob_graphic_component.gdshader" id="1_pxrs8"]
+[ext_resource type="Script" uid="uid://dcas3sx7v7mw1" path="res://characters/icemob.gd" id="2_twq2y"]
+[ext_resource type="PackedScene" uid="uid://byrim0mr04th5" path="res://characters/mob_graphic_component.tscn" id="2_uube7"]
+[ext_resource type="PackedScene" uid="uid://8nw4weiucmyq" path="res://components/health_component.tscn" id="4_pxrs8"]
+[ext_resource type="PackedScene" uid="uid://b47tasj7ub32e" path="res://components/hitbox_component.tscn" id="5_8sxad"]
+[ext_resource type="PackedScene" uid="uid://bopxux62y63kn" path="res://weapon/gun.tscn" id="6_pxrs8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pxrs8"]
+resource_local_to_scene = true
+shader = ExtResource("1_pxrs8")
+shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
+shader_parameter/hit_flash_on = false
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i5ewc"]
+radius = 8.06226
+
+[node name="Icemob" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+platform_floor_layers = 4294967040
+script = ExtResource("2_twq2y")
+speed = 25.0
+
+[node name="Mob_graphic_Component" parent="." instance=ExtResource("2_uube7")]
+material = SubResource("ShaderMaterial_pxrs8")
+
+[node name="Health_Component" parent="." node_paths=PackedStringArray("MOV_GRAPHIC_COMPONENT") instance=ExtResource("4_pxrs8")]
+position = Vector2(0, 13)
+MOV_GRAPHIC_COMPONENT = NodePath("../Mob_graphic_Component")
+
+[node name="Hitbox_Component" parent="." node_paths=PackedStringArray("health_component") instance=ExtResource("5_8sxad")]
+position = Vector2(38, -51)
+health_component = NodePath("../Health_Component")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hitbox_Component"]
+position = Vector2(-36, 52)
+shape = SubResource("CircleShape2D_i5ewc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 1)
+shape = SubResource("CircleShape2D_i5ewc")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Gun" parent="." instance=ExtResource("6_pxrs8")]
+collision_mask = 1
+bullet_speed = 200
+Shoot_Interval = 5.0
+bullet_type = "アイススライム"

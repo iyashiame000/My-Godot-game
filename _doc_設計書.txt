@@ -1,0 +1,35 @@
+コンポジションとかいう考え方がいいらしい。
+
+
+
+mobのクラス
+
+敵に新しいNode2Dを追加して、HealthComponentと命名する
+HealthComponentに新規スクリプトを追加し、Healthに関する処理を記述する
+
+class_name HealthComponent #
+
+@export var MAX_HEALTH :=10.0
+var helth:float
+
+func _ready():
+	health=MAX_HEALTH 
+func damege(attack:Attack):
+	health -= attack.attack_damege
+
+	if health <= 0:
+		get_parent().queue_free()
+
+
+②敵に新しいArea2Dノードを追加してHitboxComponentと命名します。
+helthComponentを変数で定義し、damageメソッドが存在するかチェックします
+
+@export var health_component : HealthComponent
+func damege(attack :Attack):
+	if health_component: 
+		health_component.damege(attack)
+
+
+3.敵を実装したい場合、HelthComponentとHitboxComponentのノードを追加して、HitboxComponentのプロパティにHelthComponentを設定するだけで、ダメージ処理を追加する事ができます。
+
+4.

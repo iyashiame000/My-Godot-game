@@ -1,0 +1,110 @@
+[gd_scene load_steps=18 format=3 uid="uid://d1t8pao05iuuf"]
+
+[ext_resource type="Script" uid="uid://cmww2throicma" path="res://characters/char_graphic.gd" id="1_lnbnj"]
+[ext_resource type="Texture2D" uid="uid://bikitasdbn4lo" path="res://characters/player/miko_down1.png" id="2_fsy1y"]
+[ext_resource type="Texture2D" uid="uid://snievu1vktwp" path="res://characters/player/miko_idle1.png" id="2_kf5y8"]
+[ext_resource type="Texture2D" uid="uid://bgqelk5m4atlq" path="res://characters/player/miko_down2.png" id="3_ecfyn"]
+[ext_resource type="Texture2D" uid="uid://dtpna76jhxuoi" path="res://characters/player/miko_idle2.png" id="3_fsy1y"]
+[ext_resource type="Texture2D" uid="uid://dcjph7uob3evj" path="res://characters/player/miko_walk1.png" id="4_ecfyn"]
+[ext_resource type="Texture2D" uid="uid://hp81m8xbs3o6" path="res://characters/player/miko_walk2.png" id="5_qh0q1"]
+[ext_resource type="Texture2D" uid="uid://c7yqgt4cv1i6b" path="res://asset/maj_run_000.png" id="7_57wov"]
+[ext_resource type="Texture2D" uid="uid://du7vmek2evf0b" path="res://asset/maj_run_001.png" id="8_gr7e5"]
+[ext_resource type="Texture2D" uid="uid://d0dp6qaeatk6w" path="res://asset/maj_run_002.png" id="9_3p04k"]
+[ext_resource type="Texture2D" uid="uid://brf26jp3k1etu" path="res://asset/maj_run_003.png" id="10_80d2p"]
+[ext_resource type="Texture2D" uid="uid://v1v1k0dx0xi3" path="res://asset/maj_default_004.png" id="11_d26po"]
+[ext_resource type="Texture2D" uid="uid://bqb1yup4oxno6" path="res://asset/maj_default_005.png" id="12_gcs0o"]
+[ext_resource type="Texture2D" uid="uid://bd70b74qpf3bq" path="res://asset/maj_default_006.png" id="13_dp0gw"]
+[ext_resource type="Texture2D" uid="uid://43f2rtrc1al6" path="res://asset/maj_default_007.png" id="14_hty2n"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_35tsk"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("2_fsy1y")
+}, {
+"duration": 2.0,
+"texture": ExtResource("3_ecfyn")
+}],
+"loop": true,
+"name": &"down",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("2_kf5y8")
+}, {
+"duration": 3.0,
+"texture": ExtResource("3_fsy1y")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_qh0q1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ecfyn")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 2.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_orq20"]
+animations = [{
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("7_57wov")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gr7e5")
+}, {
+"duration": 3.0,
+"texture": ExtResource("9_3p04k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_80d2p")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_d26po")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_gcs0o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_dp0gw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_hty2n")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="char_graphic" type="Node2D"]
+script = ExtResource("1_lnbnj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_35tsk")
+animation = &"down"
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+sprite_frames = SubResource("SpriteFrames_orq20")
+animation = &"walk"
+flip_h = true

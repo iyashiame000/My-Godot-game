@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://bopxux62y63kn"]
+
+[ext_resource type="Script" uid="uid://d2s2hdsjmlioj" path="res://weapon/gun.gd" id="1_dk5gl"]
+
+[node name="gun" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_dk5gl")
+
+[node name="weapon_pivot" type="Marker2D" parent="."]
+
+[node name="Pistol" type="Sprite2D" parent="weapon_pivot"]
+
+[node name="shootingPoint" type="Marker2D" parent="weapon_pivot/Pistol"]
+unique_name_in_owner = true
+
+[node name="Timer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.3
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

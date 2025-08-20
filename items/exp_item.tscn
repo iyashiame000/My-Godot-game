@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjtq1gby8na43"]
+
+[ext_resource type="Script" uid="uid://deehfs65b8lwk" path="res://items/exp_item.gd" id="1_g2l7o"]
+[ext_resource type="Texture2D" uid="uid://c0h5v77kwbpdo" path="res://asset/small_Item_002.png" id="1_r1ve4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2l7o"]
+radius = 5.52268
+
+[node name="field_item" type="Node2D"]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_g2l7o")
+
+[node name="Area2D" type="Area2D" parent="."]
+scale = Vector2(2, 2)
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_g2l7o")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+texture = ExtResource("1_r1ve4")

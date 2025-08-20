@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=7 format=3 uid="uid://bwot55p5mabsd"]
+
+[ext_resource type="PackedScene" uid="uid://jv2ou6sbygh2" path="res://weapon/projectile.tscn" id="2_5h0v5"]
+[ext_resource type="Script" uid="uid://kwuathe4s2wa" path="res://weapon/move_pattern.gd" id="2_wksic"]
+[ext_resource type="Script" uid="uid://c1fkxl5kkte35" path="res://weapon/weapon_data.gd" id="3_vqcww"]
+[ext_resource type="Script" uid="uid://tbd55cbomdob" path="res://weapon/fire_pattern_straight.gd" id="4_q88eo"]
+
+[sub_resource type="Resource" id="Resource_5h0v5"]
+script = ExtResource("4_q88eo")
+shots_delay_time = 0.05
+metadata/_custom_type_script = "uid://tbd55cbomdob"
+
+[sub_resource type="Resource" id="Resource_vqcww"]
+script = ExtResource("2_wksic")
+speed = 200.0
+metadata/_custom_type_script = "uid://kwuathe4s2wa"
+
+[resource]
+script = ExtResource("3_vqcww")
+weapon_name = "normal_shot"
+projectile_scene = ExtResource("2_5h0v5")
+fire_pattern = SubResource("Resource_5h0v5")
+move_pattern = SubResource("Resource_vqcww")
+damage = null
+cooldown = null
+size = 1.0
+speed = 200
+shot_count = 1
+metadata/_custom_type_script = "uid://c1fkxl5kkte35"

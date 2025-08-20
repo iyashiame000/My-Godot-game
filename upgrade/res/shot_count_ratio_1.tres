@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="UpgradeOption" load_steps=4 format=3 uid="uid://d1yk4r18uvtq2"]
+
+[ext_resource type="Script" uid="uid://dn8yw5n83avb8" path="res://upgrade/_upgrade_effects.gd" id="1_3mh3f"]
+[ext_resource type="Script" uid="uid://ch7r08fk7fopi" path="res://upgrade/_upgrade_option.gd" id="2_l8pbw"]
+
+[sub_resource type="Resource" id="Resource_a7cpc"]
+script = ExtResource("1_3mh3f")
+type = 0
+target = "player/buf_shot_count_ratio"
+op = 0
+value = 100.0
+metadata/_custom_type_script = "uid://dn8yw5n83avb8"
+
+[resource]
+script = ExtResource("2_l8pbw")
+id = "shot_count_ratio_1"
+display_name = "弾数＋10%"
+description = "全ての武器の発射数が10%増加"
+rarity = 0
+category = 0
+series_id = ""
+level = 1
+pick_weight_base = 1.0
+requires_tags = Array[String]([])
+effects = SubResource("Resource_a7cpc")
+effects_other = Array[Dictionary]([])
+metadata/_custom_type_script = "uid://ch7r08fk7fopi"

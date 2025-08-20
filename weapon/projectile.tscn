@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://jv2ou6sbygh2"]
+
+[ext_resource type="Script" uid="uid://cxefqw041exj5" path="res://projectile.gd" id="1_wadrg"]
+[ext_resource type="Texture2D" uid="uid://bif5bpxo3vcuy" path="res://asset/weapon_normal_shot.png" id="2_k7v7u"]
+[ext_resource type="Script" uid="uid://kwuathe4s2wa" path="res://weapon/move_pattern.gd" id="2_vxeme"]
+
+[sub_resource type="Resource" id="Resource_oxa1h"]
+script = ExtResource("2_vxeme")
+speed = 200.0
+metadata/_custom_type_script = "uid://kwuathe4s2wa"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vxeme"]
+size = Vector2(8, 6)
+
+[node name="projectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_wadrg")
+move_pattern = SubResource("Resource_oxa1h")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_k7v7u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_vxeme")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

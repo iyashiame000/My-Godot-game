@@ -1,0 +1,265 @@
+[gd_scene load_steps=10 format=3 uid="uid://drrlseha2qiyg"]
+
+[ext_resource type="Script" uid="uid://1r1rfdh0ss55" path="res://survivers_game.gd" id="1_0xtcb"]
+[ext_resource type="PackedScene" uid="uid://be6v55rv0xwfg" path="res://characters/player.tscn" id="1_ndlg3"]
+[ext_resource type="PackedScene" uid="uid://cpjt3c3lh3tw" path="res://stages/background/pine_tree.tscn" id="2_0xtcb"]
+[ext_resource type="Script" uid="uid://cvw4ofm1syhbf" path="res://ui/pause_screen.gd" id="2_f8b0h"]
+[ext_resource type="Script" uid="uid://cs611d78sq3pq" path="res://ui/level_up_screen.gd" id="3_lapfj"]
+[ext_resource type="PackedScene" uid="uid://beetem8epy8bm" path="res://ui/item_LVUP.tscn" id="4_dn5ul"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f8b0h"]
+bg_color = Color(0.935677, 0.928464, 0.967907, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lapfj"]
+bg_color = Color(0.349089, 0.782804, 0.958847, 1)
+
+[sub_resource type="Curve2D" id="Curve2D_dn5ul"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -126, 70, 0, 0, 0, 0, 960, 84, 0, 0, 0, 0, 937, 692, 0, 0, 0, 0, -107, 688, 0, 0, 0, 0, -126, 70)
+}
+point_count = 5
+
+[node name="game" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_0xtcb")
+
+[node name="back_ground" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="back_ground"]
+offset_left = -394.0
+offset_top = -59.0
+offset_right = 5934.0
+offset_bottom = 3099.0
+scale = Vector2(0.286039, 0.261856)
+color = Color(0.996768, 0.75856, 1, 1)
+
+[node name="UI_Menu" type="CanvasLayer" parent="."]
+
+[node name="pause_screen" type="Control" parent="UI_Menu"]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -379.0
+offset_top = -145.5
+offset_right = 379.0
+offset_bottom = 145.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("2_f8b0h")
+
+[node name="back_ground" type="ColorRect" parent="UI_Menu/pause_screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.360784, 0.54902, 0.74902, 0.580392)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI_Menu/pause_screen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -193.5
+offset_top = -54.5
+offset_right = 193.5
+offset_bottom = 54.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label1" type="Label" parent="UI_Menu/pause_screen/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 32
+text = "Pause is  P key or ESC key"
+
+[node name="Label2" type="Label" parent="UI_Menu/pause_screen/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Quit is Q key"
+
+[node name="Levle_text" type="Label" parent="UI_Menu"]
+offset_left = 38.0
+offset_top = 651.0
+offset_right = 118.0
+offset_bottom = 696.0
+theme_override_font_sizes/font_size = 32
+text = "Lv:01"
+
+[node name="debuf_VBox" type="VBoxContainer" parent="UI_Menu"]
+offset_left = 154.0
+offset_top = 661.0
+offset_right = 194.0
+offset_bottom = 701.0
+
+[node name="exp_bar" type="ProgressBar" parent="UI_Menu"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 154.0
+offset_top = -59.0
+offset_right = -43.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_f8b0h")
+theme_override_styles/fill = SubResource("StyleBoxFlat_lapfj")
+value = 30.0
+
+[node name="levelup_screen" type="Control" parent="UI_Menu"]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("3_lapfj")
+
+[node name="ColorRect" type="ColorRect" parent="UI_Menu/levelup_screen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -433.0
+offset_top = -257.0
+offset_right = 433.0
+offset_bottom = 257.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.210422, 0.408276, 0.416467, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI_Menu/levelup_screen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -291.0
+offset_top = -141.5
+offset_right = 291.0
+offset_bottom = 141.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UpGradeButton1" type="Button" parent="UI_Menu/levelup_screen/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "ShootPowerUp
+Damege +1"
+
+[node name="UpGradeButton2" type="Button" parent="UI_Menu/levelup_screen/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "SpeedUp
+Speed +20%"
+
+[node name="UpGradeButton3" type="Button" parent="UI_Menu/levelup_screen/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "跳弾
+跳弾回数 +1"
+
+[node name="player" parent="." instance=ExtResource("1_ndlg3")]
+unique_name_in_owner = true
+position = Vector2(446, 367)
+
+[node name="Path2D" type="Path2D" parent="player"]
+position = Vector2(-415, -378)
+curve = SubResource("Curve2D_dn5ul")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="player/Path2D"]
+unique_name_in_owner = true
+position = Vector2(-126, 70)
+rotation = 0.0128906
+
+[node name="StaticBody2D" parent="." instance=ExtResource("2_0xtcb")]
+position = Vector2(524, 270)
+
+[node name="StaticBody2D2" parent="." instance=ExtResource("2_0xtcb")]
+position = Vector2(211, 358)
+
+[node name="StaticBody2D3" parent="." instance=ExtResource("2_0xtcb")]
+position = Vector2(570, 505)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.8
+autostart = true
+
+[node name="game_over" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="game_over"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.52549)
+
+[node name="Label" type="Label" parent="game_over/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -11.5
+offset_right = 46.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 115
+text = "GAME OVER"
+
+[node name="itemLVUP" parent="." instance=ExtResource("4_dn5ul")]
+position = Vector2(886, 588)
+strategy = "shotcount"
+
+[node name="itemLVUP2" parent="." instance=ExtResource("4_dn5ul")]
+position = Vector2(915, 121)
+strategy = "ricochet"
+
+[node name="itemLVUP3" parent="." instance=ExtResource("4_dn5ul")]
+position = Vector2(-76, 666)
+strategy = "damegeup"
+
+[node name="itemLVUP4" parent="." instance=ExtResource("4_dn5ul")]
+position = Vector2(-68, 121)
+strategy = "damegeup"
+
+[node name="projectiles" type="Node2D" parent="."]
+
+[connection signal="pressed" from="UI_Menu/levelup_screen/VBoxContainer/UpGradeButton1" to="UI_Menu/levelup_screen" method="_on_up_grade_button_1_pressed"]
+[connection signal="pressed" from="UI_Menu/levelup_screen/VBoxContainer/UpGradeButton2" to="UI_Menu/levelup_screen" method="_on_up_grade_button_2_pressed"]
+[connection signal="pressed" from="UI_Menu/levelup_screen/VBoxContainer/UpGradeButton3" to="UI_Menu/levelup_screen" method="_on_up_grade_button_3_pressed"]
+[connection signal="health_depleted" from="player" to="." method="_on_player_health_depleted"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

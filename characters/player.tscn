@@ -1,0 +1,102 @@
+[gd_scene load_steps=14 format=3 uid="uid://be6v55rv0xwfg"]
+
+[ext_resource type="PackedScene" uid="uid://pbmyh1qru7p" path="res://characters/happy_boo/happy_boo.tscn" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://ca8pvcu8xr80p" path="res://characters/player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://c3akw5x71a5ba" path="res://characters/player_status.gd" id="2_6rrl0"]
+[ext_resource type="Resource" uid="uid://c1c5uimv2joie" path="res://weapon/weapon_datas/hurisosogu_huda.tres" id="3_6t23p"]
+[ext_resource type="PackedScene" uid="uid://d1t8pao05iuuf" path="res://characters/char_graphic.tscn" id="3_sweqy"]
+[ext_resource type="PackedScene" uid="uid://8nw4weiucmyq" path="res://components/health_component.tscn" id="5_sweqy"]
+[ext_resource type="PackedScene" uid="uid://b47tasj7ub32e" path="res://components/hitbox_component.tscn" id="6_2hs0m"]
+[ext_resource type="Script" uid="uid://vvs3yfmgdo84" path="res://characters/pickup_area_component.gd" id="7_1jxqw"]
+
+[sub_resource type="Resource" id="Resource_j31ep"]
+script = ExtResource("2_6rrl0")
+max_hp = 5
+hp = 5
+max_mp = 100
+mp = 100
+speed = 150
+owned_tags = Array[String]([])
+buf_damage_ratio = 100.0
+buf_cooldown_ratio = 100.0
+buf_size_ratio = 100.0
+buf_speed_ratio = 100.0
+buf_shot_count_ratio = 100.0
+buf_damage = 1
+buf_shot_count = 0
+weapon1 = ExtResource("3_6t23p")
+metadata/_custom_type_script = "uid://c3akw5x71a5ba"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+radius = 10.2956
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j31ep"]
+radius = 5.85511
+height = 34.7352
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b26j0"]
+radius = 91.0055
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8sqrr"]
+radius = 172.69
+
+[node name="Player" type="CharacterBody2D"]
+collision_mask = 9
+script = ExtResource("1_onrkg")
+player_status = SubResource("Resource_j31ep")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_onrkg")
+
+[node name="char_graphic" parent="." instance=ExtResource("3_sweqy")]
+unique_name_in_owner = true
+position = Vector2(-4, -24)
+
+[node name="HappyBoo" parent="." instance=ExtResource("1_4flbx")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -18)
+
+[node name="health_component" parent="." node_paths=PackedStringArray("MOV_GRAPHIC_COMPONENT") instance=ExtResource("5_sweqy")]
+unique_name_in_owner = true
+position = Vector2(0, -5)
+MAX_HEALTH = 100.0
+MOV_GRAPHIC_COMPONENT = NodePath("../char_graphic")
+
+[node name="hitbox_component" parent="." node_paths=PackedStringArray("health_component") instance=ExtResource("6_2hs0m")]
+position = Vector2(0, -18)
+collision_layer = 1
+health_component = NodePath("../health_component")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox_component"]
+position = Vector2(-1.19209e-07, 2.5)
+scale = Vector2(1.02475, 0.863677)
+shape = SubResource("CapsuleShape2D_j31ep")
+debug_color = Color(0.825627, 0.324785, 0.594709, 0.42)
+
+[node name="pickup_area_Component" type="Node2D" parent="."]
+position = Vector2(0, -18)
+script = ExtResource("7_1jxqw")
+
+[node name="pickup_area" type="Area2D" parent="pickup_area_Component"]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pickup_area_Component/pickup_area"]
+shape = SubResource("CircleShape2D_b26j0")
+
+[node name="weapon_root" type="Node2D" parent="."]
+
+[node name="enemy_search" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -18)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_search"]
+shape = SubResource("CircleShape2D_8sqrr")
+
+[connection signal="area_entered" from="pickup_area_Component/pickup_area" to="pickup_area_Component" method="_on_pickup_area_area_entered"]

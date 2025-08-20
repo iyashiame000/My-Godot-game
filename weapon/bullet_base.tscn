@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://dt6tesl4ml3kp"]
+
+[ext_resource type="Script" uid="uid://y6g2nye3wlad" path="res://weapon/bullet_base.gd" id="1_soojh"]
+[ext_resource type="Texture2D" uid="uid://dftkbqwsfd68r" path="res://weapon/pistol/projectile.png" id="2_d7ik6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2b2rl"]
+radius = 8.06226
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v8qja"]
+radius = 112.178
+
+[node name="bullet_base" type="Area2D"]
+top_level = true
+scale = Vector2(0.5, 0.5)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_soojh")
+
+[node name="Projectile" type="Sprite2D" parent="."]
+position = Vector2(-12, -1)
+texture = ExtResource("2_d7ik6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_2b2rl")
+
+[node name="ricochet" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ricochet"]
+shape = SubResource("CircleShape2D_v8qja")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

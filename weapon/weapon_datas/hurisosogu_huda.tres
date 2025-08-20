@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=7 format=3 uid="uid://c1c5uimv2joie"]
+
+[ext_resource type="Script" uid="uid://csf85yixft86i" path="res://weapon/fire_pattern_spiral.gd" id="1_xe0uv"]
+[ext_resource type="PackedScene" uid="uid://jv2ou6sbygh2" path="res://weapon/projectile.tscn" id="2_5wjj6"]
+[ext_resource type="Script" uid="uid://dv4eqhqj51clk" path="res://weapon/move_pattern_macross.gd" id="2_notc5"]
+[ext_resource type="Script" uid="uid://c1fkxl5kkte35" path="res://weapon/weapon_data.gd" id="3_notc5"]
+
+[sub_resource type="Resource" id="Resource_xr7i0"]
+script = ExtResource("1_xe0uv")
+start_deg = -60.0
+step_deg = 30.0
+shots_delay_time = 0.3
+metadata/_custom_type_script = "uid://csf85yixft86i"
+
+[sub_resource type="Resource" id="Resource_p2kjk"]
+script = ExtResource("2_notc5")
+speed = 200.0
+metadata/_custom_type_script = "uid://dv4eqhqj51clk"
+
+[resource]
+script = ExtResource("3_notc5")
+weapon_name = "降り注ぐ札"
+projectile_scene = ExtResource("2_5wjj6")
+fire_pattern = SubResource("Resource_xr7i0")
+move_pattern = SubResource("Resource_p2kjk")
+damage = 10.0
+cooldown = 1.0
+size = 2.0
+speed = 250
+shot_count = 5
+metadata/_custom_type_script = "uid://c1fkxl5kkte35"

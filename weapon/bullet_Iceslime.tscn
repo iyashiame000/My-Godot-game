@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://0uivafhuwidk"]
+
+[ext_resource type="PackedScene" uid="uid://dt6tesl4ml3kp" path="res://weapon/bullet_base.tscn" id="1_0bidd"]
+[ext_resource type="Texture2D" uid="uid://cnw8a2wax05i2" path="res://asset/slime__003.png" id="2_yw2jo"]
+
+[node name="bullet_base" instance=ExtResource("1_0bidd")]
+
+[node name="Projectile" parent="." index="0"]
+position = Vector2(-16.9423, 1.72035)
+scale = Vector2(2, 2)
+texture = ExtResource("2_yw2jo")
+flip_h = true
