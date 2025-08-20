@@ -2,7 +2,13 @@
 .godot/
 .import/
 *.tmp
+*.translation
+*.mo
 
 # OS junk
 .DS_Store
+
+# Windows
 Thumbs.db
+ehthumbs.db
+Desktop.ini
