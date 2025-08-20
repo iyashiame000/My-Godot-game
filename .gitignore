@@ -1,0 +1,8 @@
+# Godot 4.x
+.godot/
+.import/
+*.tmp
+
+# OS junk
+.DS_Store
+Thumbs.db
