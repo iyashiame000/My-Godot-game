@@ -1,7 +1,7 @@
 extends Node2D
 class_name Field_Item
 
-@onready var player = StageManager.player
+@export var player :Player
 @export var speed = 600.0
 @export var get_flg = false
 

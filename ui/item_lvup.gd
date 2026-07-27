@@ -7,9 +7,10 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	#print("enter")
+	pass
 	
-	var db := load("res://upgrade/res/_upgrade_database.tres")
-	var offers = LevelUpOffer.get_offers(StageManager.player, db, 3)
+	#var db := load("res://upgrade/res/_upgrade_database.tres")
+	#var offers = LevelUpOffer.get_offers(StageManager.player, db, 3)
 
 	## UpgradeResolver スクリプトをクラスとして読み込む
 	#var Resolver = preload("res://upgrade/_upgrade_resolver.gd")

@@ -9,7 +9,7 @@
 script = ExtResource("1_xe0uv")
 start_deg = -60.0
 step_deg = 30.0
-shots_delay_time = 0.3
+shots_delay_time = 0.0
 metadata/_custom_type_script = "uid://csf85yixft86i"
 
 [sub_resource type="Resource" id="Resource_p2kjk"]
@@ -27,5 +27,5 @@ damage = 10.0
 cooldown = 1.0
 size = 2.0
 speed = 250
-shot_count = 5
+shot_count = 3
 metadata/_custom_type_script = "uid://c1fkxl5kkte35"

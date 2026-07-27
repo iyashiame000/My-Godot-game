@@ -2,7 +2,7 @@ extends Node2D
 class_name HealthComponent #
 
 
-@export var MAX_HEALTH :=10.0
+@export var MAX_HEALTH :=0.0
 var health = 0.0
 @export var MOV_GRAPHIC_COMPONENT:Node2D 
 
@@ -12,6 +12,11 @@ func _ready():
 	health = MAX_HEALTH 
 	%health_bar.max_value = MAX_HEALTH 
 	
+func upd_hp(w_hp:float,w_maxhp:float=0.0):
+	health = w_hp
+	if w_maxhp != 0.0:
+		MAX_HEALTH = w_maxhp
+		%health_bar.max_value = w_maxhp 
 func take_damege(damege:float):
 	
 	health -= damege

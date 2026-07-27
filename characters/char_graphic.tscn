@@ -99,12 +99,12 @@ script = ExtResource("1_lnbnj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 unique_name_in_owner = true
+visible = false
 sprite_frames = SubResource("SpriteFrames_35tsk")
-animation = &"down"
+animation = &"idle"
 
 [node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="."]
 unique_name_in_owner = true
-visible = false
 sprite_frames = SubResource("SpriteFrames_orq20")
 animation = &"walk"
 flip_h = true

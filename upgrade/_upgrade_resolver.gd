@@ -5,8 +5,8 @@ extends Node
 class_name UpgradeResolver
 
 # 必要な参照を外からセットして使う（シングルトンでも可）
-@export var player = StageManager.player          # 例: PlayerStats.gd（max_hp, atk などを持つ）
 @export var weapon_manager: Node        # 例: WeaponManager.gd（武器取得/強化を管理）
+@export var player :Player
 
 func apply_option(option_effects:UpgradeEffects) -> void:
 	# UpgradeOption.effects をそのまま渡す想定

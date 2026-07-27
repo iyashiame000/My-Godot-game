@@ -108,6 +108,9 @@ func spawn_node(scene: PackedScene, position: Vector2 = Vector2.ZERO) -> Node2D:
 		return null
 
 	var node := scene.instantiate()
+	#依存性の注入
+	if "player" in node :
+		node.player = player
 	gameplay_root.call_deferred("add_child", node)
 	node.global_position = position
 	return node

@@ -5,7 +5,9 @@ class_name WeaponBase
 
 # WeaponDataをInspectorで設定、または生成時に注入
 @export var weapon_data: WeaponData
-@onready var player = StageManager.player
+#生成時に注入
+var player :Player
+
 
 var _cd: float = 1.0 #クールダウン管理用
 

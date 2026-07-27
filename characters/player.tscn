@@ -11,16 +11,17 @@
 
 [sub_resource type="Resource" id="Resource_j31ep"]
 script = ExtResource("2_6rrl0")
-max_hp = 5
-hp = 5
-max_mp = 100
-mp = 100
+max_hp = 20
+hp = 20
+max_mp = 20
+mp = 10
 speed = 150
 owned_tags = Array[String]([])
+buf_speed_ratio = 100.0
 buf_damage_ratio = 100.0
 buf_cooldown_ratio = 100.0
 buf_size_ratio = 100.0
-buf_speed_ratio = 100.0
+buf_shot_speed_ratio = 100.0
 buf_shot_count_ratio = 100.0
 buf_damage = 1
 buf_shot_count = 0
@@ -51,7 +52,7 @@ shape = SubResource("CircleShape2D_onrkg")
 
 [node name="char_graphic" parent="." instance=ExtResource("3_sweqy")]
 unique_name_in_owner = true
-position = Vector2(-4, -24)
+position = Vector2(0, -24)
 
 [node name="HappyBoo" parent="." instance=ExtResource("1_4flbx")]
 unique_name_in_owner = true
@@ -63,7 +64,6 @@ position = Vector2(0, -18)
 [node name="health_component" parent="." node_paths=PackedStringArray("MOV_GRAPHIC_COMPONENT") instance=ExtResource("5_sweqy")]
 unique_name_in_owner = true
 position = Vector2(0, -5)
-MAX_HEALTH = 100.0
 MOV_GRAPHIC_COMPONENT = NodePath("../char_graphic")
 
 [node name="hitbox_component" parent="." node_paths=PackedStringArray("health_component") instance=ExtResource("6_2hs0m")]

@@ -1,5 +1,5 @@
 0:05,3,Icemob
-0:15,10,Icemob
-0:25,10,Icemob
-0:35,15,Icemob
-0:50,15,Icemob
+0:15,5,Icemob
+0:25,5,Icemob
+0:35,5,Icemob
+0:50,5,Icemob

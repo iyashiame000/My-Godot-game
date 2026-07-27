@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var is_player = false
-@onready var player = StageManager.player
+@export var player :Player
 @export var speed = 100.0
 var speed_buf = 0.0
 

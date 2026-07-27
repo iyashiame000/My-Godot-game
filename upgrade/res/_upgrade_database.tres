@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://ck5ukwwe2oiaq" path="res://upgrade/res/max_hp_2.tres" id="3_lgdmm"]
 [ext_resource type="Resource" uid="uid://do8v1yo2hi23n" path="res://upgrade/res/shot_count_1.tres" id="4_teks7"]
 [ext_resource type="Resource" uid="uid://d1yk4r18uvtq2" path="res://upgrade/res/shot_count_ratio_1.tres" id="5_boq2d"]
-[ext_resource type="Resource" uid="uid://c8hgge2lkwhej" path="res://upgrade/res/speed.tres" id="6_64cum"]
+[ext_resource type="Resource" uid="uid://c8hgge2lkwhej" path="res://upgrade/res/speed_ratio.tres" id="6_64cum"]
 
 [resource]
 script = ExtResource("2_d2wcy")
